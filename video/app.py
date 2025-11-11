@@ -147,7 +147,7 @@ def cv2_bleistift(input_img, buntstift, sigma_s=60, sigma_r=0.07, shade_factor=0
         
         print(f"Grayscale sketch saved to: {output_path_gray}")
         print(f"Color sketch saved to: {output_path_color}")
-        if buntstift == 'buntstift':
+        if buntstift == 'Buntstift':
             return f'{output_path_color}'
         return f'{output_path_gray}'
         
@@ -178,10 +178,10 @@ def cv2_oilpainting(input_img, pinsel, radius):
 
 
 #vip aquarell
-def cv2_aquarell(input_img, pinsel, radius):
+def cv2_aquarell(input_img, sigma_s=60, sigma_r=0.6):
     print(f'[/cv2_stylization] input_img: {input_img}')
-    print(f'[/cv2_stylization] pinsel   : {pinsel}')
-    print(f'[/cv2_stylization] radius   : {radius}')
+    print(f'[/cv2_stylization] sigma_s   : {sigma_s}')
+    print(f'[/cv2_stylization] sigma_r   : {sigma_r}')
 
     # Read the input image
     bgr = cv2.imread(input_img)
@@ -193,14 +193,14 @@ def cv2_aquarell(input_img, pinsel, radius):
 
     try:
         # Apply stylization filter
-        stylized = cv2.stylization(bgr, pinsel=float(pinsel), radius=float(radius))
+        stylized = cv2.stylization(bgr, sigma_s=float(sigma_s), sigma_r=float(sigma_r))
     except Exception as e:
         print(f"[warn] stylization failed: {e}", file=sys.stderr)
         # Fallback to edge preserving filter
-        stylized = cv2.edgePreservingFilter(bgr, flags=1, pinsel=60, radius=0.4)
+        stylized = cv2.edgePreservingFilter(bgr, flags=1, sigma_s=60, sigma_r=0.4)
 
     # Generate output path
-    output_path = f'stylized_{uuid.uuid4().hex[:8]}.png'
+    output_path = f"stylized_{uuid.uuid4().hex[:8]}.png"
 
     # Save the result
     success = cv2.imwrite(output_path, stylized)

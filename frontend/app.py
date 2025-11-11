@@ -3020,24 +3020,24 @@ def create_app():
                         
                         with gr.Row(visible=False) as row_vip_settings_oil:
                             with gr.Accordion("Öl", open=True):
-                                vip_cv2_oil_pinsel = gr.Slider(3, 15, value=10, step=1, label="Pinsel")
-                                vip_cv2_oil_radius = gr.Slider(5, 50, value=25, step=1, label="Ähnliche Pixel")
+                                vip_cv2_oil_pinsel = gr.Slider(3, 15, value=10, step=1, label="Pinsel", info=f"Stärke")
+                                vip_cv2_oil_radius = gr.Slider(5, 50, value=25, step=1, label="Pixel", info=f"Radius ähnliche Pixel")
                                 
                         with gr.Row(visible=False) as row_vip_settings_aquarell:
                             with gr.Accordion("Aquarell", open=True):
-                                vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel")
-                                vip_cv2_aquarell_radius = gr.Slider(0.1, 1, value=0.6, step=0.1, label="Ähnliche Pixel Radius")
+                                vip_cv2_aquarell_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel (Stärke)")
+                                vip_cv2_aquarell_radius = gr.Slider(0.00, 1, value=0.6, step=0.01, label="Pixel (Radius ähnliche Pixel)")
                                                         
                         with gr.Row(visible=False) as row_vip_settings_bleistift:
-                            with gr.Accordion("Bleistift & Buntstift", open=True):
-                                vip_cv2_bleistift_buntstift=gr.Radio(["bleistift", "buntstift"], value="bleistift", label="Farbe")
+                            with gr.Accordion("Bleistift", open=True):
+                                vip_cv2_bleistift_buntstift=gr.Radio(["Bleistift", "Buntstift"], value="Bleistift", label="Farbe")
                                 vip_cv2_bleistift_pinsel = gr.Slider(1, 200, value=60, step=1, label="Pinsel")
-                                vip_cv2_bleistift_radius = gr.Slider(0.01, 1, value=0.07, step=0.01, label="Farbradius")
-                                vip_cv2_bleistift_schatten = gr.Slider(0.01, 1, value=0.05, step=0.01, label="Schatten")
+                                vip_cv2_bleistift_radius = gr.Slider(0.00, 1, value=0.07, step=0.01, label="Farbradius")
+                                vip_cv2_bleistift_schatten = gr.Slider(0.00, 1, value=0.05, step=0.01, label="Schatten")
                                                         
                         with gr.Row(visible=False) as row_vip_settings_point:
-                            with gr.Accordion("Farbtupfer/Pointillismus", open=True):
-                                vip_cv2_point_color = gr.Slider(1, 100, value=20, step=1, label="Color")
+                            with gr.Accordion("Pointillismus", open=True):
+                                vip_cv2_point_color = gr.Slider(1, 500, value=100, step=1, label="Color")
 
                 
         
